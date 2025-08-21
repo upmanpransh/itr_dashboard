@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITR Management System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .user-switcher {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .user-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .user-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .user-btn.active {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+        
+        .dashboard {
+            display: none;
+        }
+        
+        .dashboard.active {
+            display: block;
+        }
+        
+        .dashboard-header {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .dashboard-title {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .dashboard-subtitle {
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .stat-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+        
+        .content-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .card-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quick-actions {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .action-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .table th,
+        .table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .table th {
+            background: #f8f9fa;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-in-progress {
+            background: #cce7ff;
+            color: #0066cc;
+        }
+        
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .sidebar-widget {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .widget-title {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .notification-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .notification-item:last-child {
+            border-bottom: none;
+        }
+        
+        .notification-title {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .notification-time {
+            color: #666;
+            font-size: 12px;
+        }
+        
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .search-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .admin-nav {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+        
+        .admin-nav-btn {
+            background: white;
+            border: 2px solid #e9ecef;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            color: #666;
+        }
+        
+        .admin-nav-btn.active,
+        .admin-nav-btn:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-file-invoice-dollar"></i> ITR Management System
+            </div>
+            <div class="user-switcher">
+                <button class="user-btn active" onclick="switchUser('agent')">Agent Dashboard</button>
+                <button class="user-btn" onclick="switchUser('superadmin')">Super Admin</button>
+                <button class="user-btn" onclick="switchUser('subadmin')">Sub Admin</button>
+            </div>
+        </div>
+
+        <!-- Agent Dashboard -->
+        <div id="agent-dashboard" class="dashboard active">
+            <div class="dashboard-header">
+                <div class="dashboard-title">Agent Dashboard</div>
+                <div class="dashboard-subtitle">Welcome back, John Doe | Agent ID: AG001</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card" onclick="navigateTo('itr-list')">
+                    <div class="stat-icon"><i class="fas fa-file-alt"></i></div>
+                    <div class="stat-number">24</div>
+                    <div class="stat-label">Total ITR (Last 30 days)</div>
+                </div>
+                <div class="stat-card" onclick="navigateTo('wallet')">
+                    <div class="stat-icon"><i class="fas fa-wallet"></i></div>
+                    <div class="stat-number">₹5,240</div>
+                    <div class="stat-label">Wallet Balance</div>
+                </div>
+                <div class="stat-card" onclick="navigateTo('customers')">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">Total Customers</div>
+                </div>
+                <div class="stat-card" onclick="navigateTo('due-report')">
+                    <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Due Customers (FY 2024-25)</div>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="content-card">
+                    <div class="card-title">
+                        <i class="fas fa-history"></i>
+                        Recent ITR Applications
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" class="search-input" placeholder="Search by PAN, Mobile, Name...">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>PAN</th>
+                                <th>FY</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Rajesh Kumar</td>
+                                <td>ABCDE1234F</td>
+                                <td>2024-25</td>
+                                <td><span class="status-badge status-completed">Completed</span></td>
+                                <td>15/08/2025</td>
+                            </tr>
+                            <tr>
+                                <td>Priya Singh</td>
+                                <td>FGHIJ5678K</td>
+                                <td>2024-25</td>
+                                <td><span class="status-badge status-in-progress">In Progress</span></td>
+                                <td>18/08/2025</td>
+                            </tr>
+                            <tr>
+                                <td>Amit Sharma</td>
+                                <td>LMNOP9012Q</td>
+                                <td>2024-25</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                                <td>19/08/2025</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div>
+                    <div class="sidebar-widget">
+                        <div class="widget-title">
+                            <i class="fas fa-plus-circle"></i>
+                            Quick Actions
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn">
+                                <i class="fas fa-file-plus"></i>
+                                Apply New ITR
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-user-plus"></i>
+                                Add Customer
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-shopping-cart"></i>
+                                View Cart (3)
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-exchange-alt"></i>
+                                Wallet Transfer
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <div class="widget-title">
+                            <i class="fas fa-bell"></i>
+                            Recent Queries
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-title">Query on ITR for ABCDE1234F</div>
+                            <div class="notification-time">2 hours ago</div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-title">Document required for FGHIJ5678K</div>
+                            <div class="notification-time">1 day ago</div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-title">Wallet recharge approved</div>
+                            <div class="notification-time">2 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Super Admin Dashboard -->
+        <div id="superadmin-dashboard" class="dashboard">
+            <div class="dashboard-header">
+                <div class="dashboard-title">Super Admin Dashboard</div>
+                <div class="dashboard-subtitle">Complete system overview and management</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-user-tie"></i></div>
+                    <div class="stat-number">45</div>
+                    <div class="stat-label">Total Agents (40 Active)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-file-invoice"></i></div>
+                    <div class="stat-number">1,243</div>
+                    <div class="stat-label">Total Applications (FY 24-25)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-number">3,567</div>
+                    <div class="stat-label">Total Customers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-rupee-sign"></i></div>
+                    <div class="stat-number">₹2,45,680</div>
+                    <div class="stat-label">Total Wallet Balance</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Pending Registrations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-bell"></i></div>
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Pending Reminders</div>
+                </div>
+            </div>
+
+            <div class="admin-nav">
+                <button class="admin-nav-btn active">Dashboard</button>
+                <button class="admin-nav-btn">Agents</button>
+                <button class="admin-nav-btn">Customers</button>
+                <button class="admin-nav-btn">Applications</button>
+                <button class="admin-nav-btn">Queries</button>
+                <button class="admin-nav-btn">Wallet</button>
+                <button class="admin-nav-btn">Reports</button>
+                <button class="admin-nav-btn">Settings</button>
+            </div>
+
+            <div class="main-content">
+                <div class="content-card">
+                    <div class="card-title">
+                        <i class="fas fa-chart-bar"></i>
+                        Application Status Overview (FY 2024-25)
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Count</th>
+                                <th>Percentage</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Pending</td>
+                                <td>156</td>
+                                <td>12.5%</td>
+                                <td><button class="action-btn" style="padding: 5px 10px; font-size: 12px;">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>Collecting Data</td>
+                                <td>89</td>
+                                <td>7.2%</td>
+                                <td><button class="action-btn" style="padding: 5px 10px; font-size: 12px;">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>Data Collected</td>
+                                <td>234</td>
+                                <td>18.8%</td>
+                                <td><button class="action-btn" style="padding: 5px 10px; font-size: 12px;">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>Assigned to CA</td>
+                                <td>167</td>
+                                <td>13.4%</td>
+                                <td><button class="action-btn" style="padding: 5px 10px; font-size: 12px;">View</button></td>
+                            </tr>
+                            <tr>
+                                <td>Filled</td>
+                                <td>597</td>
+                                <td>48.0%</td>
+                                <td><button class="action-btn" style="padding: 5px 10px; font-size: 12px;">View</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div>
+                    <div class="sidebar-widget">
+                        <div class="widget-title">
+                            <i class="fas fa-user-clock"></i>
+                            Pending Agent Registrations
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-title">Rahul Verma - 9876543210</div>
+                            <div class="notification-time">Applied 2 days ago</div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-title">Sunita Devi - 8765432109</div>
+                            <div class="notification-time">Applied 3 days ago</div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-title">Vikash Kumar - 7654321098</div>
+                            <div class="notification-time">Applied 4 days ago</div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <div class="widget-title">
+                            <i class="fas fa-money-bill-wave"></i>
+                            Recent Wallet Requests
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-title">₹5,000 - Recharge Request</div>
+                            <div class="notification-time">Agent: John Doe</div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-title">₹2,000 - Transfer Request</div>
+                            <div class="notification-time">From: AG001 to AG005</div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <div class="widget-title">
+                            <i class="fas fa-tools"></i>
+                            Admin Actions
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn">
+                                <i class="fas fa-user-plus"></i>
+                                Create Agent
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-user-shield"></i>
+                                Manage Sub-Admins
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-cog"></i>
+                                System Configuration
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sub Admin Dashboard -->
+        <div id="subadmin-dashboard" class="dashboard">
+            <div class="dashboard-header">
+                <div class="dashboard-title">Sub Admin Dashboard</div>
+                <div class="dashboard-subtitle">Manage assigned applications and queries | Role: Application Processor</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-inbox"></i></div>
+                    <div class="stat-number">23</div>
+                    <div class="stat-label">Assigned Applications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Pending Review</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-question-circle"></i></div>
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Pending Queries</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                    <div class="stat-number">45</div>
+                    <div class="stat-label">Completed Today</div>
+                </div>
+            </div>
+
+            <div class="admin-nav">
+                <button class="admin-nav-btn active">Dashboard</button>
+                <button class="admin-nav-btn">My Applications</button>
+                <button class="admin-nav-btn">Queries</button>
+                <button class="admin-nav-btn">Customers</button>
+                <button class="admin-nav-btn">Reports</button>
+            </div>
+
+            <div class="main-content">
+                <div class="content-card">
+                    <div class="card-title">
+                        <i class="fas fa-tasks"></i>
+                        My Assigned Applications
+                    </div>
+                    <div class="search-bar">
+                        <input type="text" class="search-input" placeholder="Search by PAN, Mobile...">
+                        <select class="search-input" style="max-width: 150px;">
+                            <option>All Status</option>
+                            <option>Collecting Data</option>
+                            <option>Assigned to CA</option>
+                            <option>CA Filing</option>
+                        </select>
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Application ID</th>
+                                <th>Customer</th>
+                                <th>Agent</th>
+                                <th>Status</th>
+                                <th>Due Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>ITR001234</td>
+                                <td>Rajesh Kumar<br><small>ABCDE1234F</small></td>
+                                <td>John Doe</td>
+                                <td><span class="status-badge status-in-progress">Collecting Data</span></td>
+                                <td>22/08/2025</td>
+                                <td><button class="action-btn" style="padding: 5px 10px; font-size: 12px;">Process</button></td>
+                            </tr>
+                            <tr>
+                                <td>ITR001235</td>
+                                <td>Priya Singh<br><small>FGHIJ5678K</small></td>
+                                <td>Jane Smith</td>
+                                <td><span class="status-badge status-pending">Assigned to CA</span></td>
+                                <td>20/08/2025</td>
+                                <td><button class="action-btn" style="padding: 5px 10px; font-size: 12px;">Assign</button></td>
+                            </tr>
+                            <tr>
+                                <td>ITR001236</td>
+                                <td>Amit Sharma<br><small>LMNOP9012Q</small></td>
+                                <td>Bob Wilson</td>
+                                <td><span class="status-badge status-in-progress">CA Filing</span></td>
+                                <td>25/08/2025</td>
+                                <td><button class="action-btn" style="padding: 5px 10px; font-size: 12px;">Review</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div>
+                    <div class="sidebar-widget">
+                        <div class="widget-title">
+                            <i class="fas fa-bell"></i>
+                            Priority Tasks
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-title">Review ITR001234 - Data Collection Complete</div>
+                            <div class="notification-time">Due in 2 days</div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-title">Query Response Required - ABCDE1234F</div>
+                            <div class="notification-time">Due today</div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-title">CA Assignment Pending - ITR001235</div>
+                            <div class="notification-time">Overdue by 1 day</div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <div class="widget-title">
+                            <i class="fas fa-chart-line"></i>
+                            My Performance
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-title">Applications Processed Today</div>
+                            <div class="notification-time">45 applications</div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-title">Average Processing Time</div>
+                            <div class="notification-time">2.5 hours</div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-title">Query Response Rate</div>
+                            <div class="notification-time">98% within SLA</div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget">
+                        <div class="widget-title">
+                            <i class="fas fa-tools"></i>
+                            Quick Actions
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn">
+                                <i class="fas fa-plus"></i>
+                                Add Query
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-edit"></i>
+                                Update Status
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-download"></i>
+                                Export Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchUser(userType) {
+            // Hide all dashboards
+            document.querySelectorAll('.dashboard').forEach(d => d.classList.remove('active'));
+            document.querySelectorAll('.user-btn').forEach(b => b.classList.remove('active'));
+            
+            // Show selected dashboard
+            document.getElementById(userType + '-dashboard').classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        function navigateTo(section) {
+            alert('Navigating to ' + section + ' section');
+        }
+        
+        // Add click animations
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+        
+        // Add hover effects for action buttons
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+            });
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+        });
+        
+        // Simulate real-time updates
+        function updateStats() {
+            const randomUpdate = () => Math.floor(Math.random() * 5) + 1;
+            
+            // Update some numbers periodically (simulated)
+            setTimeout(() => {
+                const statNumbers = document.querySelectorAll('.stat-number');
+                statNumbers.forEach(stat => {
+                    if (Math.random() > 0.7) { // 30% chance of update
+                        const currentValue = parseInt(stat.textContent.replace(/[^\d]/g, ''));
+                        if (currentValue) {
+                            stat.style.color = '#28a745';
+                            setTimeout(() => {
+                                stat.style.color = '#333';
+                            }, 1000);
+                        }
+                    }
+                });
+            }, 5000);
+        }
+        
+        // Initialize
+        updateStats();
+        
+        // Add admin navigation functionality
+        document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.admin-nav-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+        
+        // Add search functionality simulation
+        document.querySelectorAll('.search-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const searchInput = this.previousElementSibling;
+                if (searchInput.value.trim()) {
+                    alert('Searching for: ' + searchInput.value);
+                } else {
+                    alert('Please enter a search term');
+                }
+            });
+        });
+        
+        // Add table row hover effects
+        document.querySelectorAll('.table tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = '#f8f9fa';
+            });
+            row.addEventListener('mouseleave', function() {
+                this.style.backgroundColor = '';
+            });
+        });
+        
+        // Notification system simulation
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#007bff'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                z-index: 1000;
+                font-weight: 500;
+                max-width: 300px;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // Add CSS for notifications
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Simulate periodic notifications for different user types
+        setInterval(() => {
+            const activeUser = document.querySelector('.dashboard.active').id.split('-')[0];
+            const notifications = {
+                agent: [
+                    "New query received for customer ABCDE1234F",
+                    "Wallet recharge request approved",
+                    "ITR submission successful",
+                    "Customer document uploaded"
+                ],
+                superadmin: [
+                    "New agent registration request",
+                    "System backup completed",
+                    "Monthly report generated",
+                    "Wallet transfer request pending"
+                ],
+                subadmin: [
+                    "New application assigned to you",
+                    "Query response deadline approaching",
+                    "CA assignment completed",
+                    "Document verification required"
+                ]
+            };
+            
+            if (Math.random() > 0.8) { // 20% chance
+                const userNotifications = notifications[activeUser];
+                const randomNotification = userNotifications[Math.floor(Math.random() * userNotifications.length)];
+                showNotification(randomNotification, 'info');
+            }
+        }, 10000);
+        
+        // Add mobile responsiveness
+        function checkMobile() {
+            if (window.innerWidth <= 768) {
+                document.querySelectorAll('.main-content').forEach(content => {
+                    content.style.gridTemplateColumns = '1fr';
+                });
+            } else {
+                document.querySelectorAll('.main-content').forEach(content => {
+                    content.style.gridTemplateColumns = '2fr 1fr';
+                });
+            }
+        }
+        
+        window.addEventListener('resize', checkMobile);
+        checkMobile();
+        
+        // Add loading states for buttons
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                this.disabled = true;
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.disabled = false;
+                    showNotification('Action completed successfully!', 'success');
+                }, 2000);
+            });
+        });
+        
+        // Dashboard auto-refresh simulation
+        setInterval(() => {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            
+            // Update any time-sensitive information
+            document.querySelectorAll('.notification-time').forEach(time => {
+                if (time.textContent.includes('ago')) {
+                    // Simulate time progression
+                    const currentTime = time.textContent;
+                    if (currentTime.includes('hours')) {
+                        const hours = parseInt(currentTime);
+                        if (hours > 0 && Math.random() > 0.9) {
+                            time.textContent = currentTime.replace(/\d+/, hours + 1);
+                        }
+                    }
+                }
+            });
+        }, 60000); // Update every minute
+        
+        console.log('ITR Management Dashboard System initialized successfully!');
+    </script>
+</body>
+</html>

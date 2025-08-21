@@ -1,0 +1,18 @@
+{
+  "name": "itr-dashboard",
+  "version": "1.0.0",
+  "description": "ITR Management Dashboard System",
+  "main": "public/index.html",
+  "scripts": {
+    "start": "http-server public -p 3000 -o",
+    "dev": "live-server public --port=3000",
+    "build": "echo 'Build completed - Static site ready'"
+  },
+  "keywords": ["dashboard", "itr", "tax", "management"],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  }
+}
